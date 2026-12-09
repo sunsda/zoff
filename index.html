@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoff 한국 시장 NAVER SEO 분석 / Zoff 韓国市場 NAVER SEO分析</title>
+<style>
+:root{--ink:#1a2233;--sub:#5b6478;--line:#e3e6ee;--bg:#f6f7fb;--card:#fff;--zoff:#d6334a;--jins:#2f5fd0;--gen:#1f9d8a;--accent:#0f172a;--soft:#eef1f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+header{background:var(--accent);color:#fff;padding:56px 0 44px;margin-bottom:32px}
+header .wrap{padding-bottom:0}
+header .tag{display:inline-block;font-size:12px;letter-spacing:.08em;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+header h1{font-size:30px;line-height:1.35;margin:0 0 10px;font-weight:800}
+header p{margin:0;color:#c7cee0;font-size:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{color:#dfe5f3;text-decoration:none;font-size:12.5px;border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:6px}
+nav.toc a:hover{background:rgba(255,255,255,.1)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:22px}
+h2{font-size:21px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px}
+h3{font-size:16.5px;margin:26px 0 10px}
+p{margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:6px 0 20px}
+.kpi{background:var(--soft);border-radius:10px;padding:16px 18px}
+.kpi .l{font-size:12.5px;color:var(--sub)}
+.kpi .v{font-size:26px;font-weight:800;margin-top:2px}
+.kpi .v small{font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 10px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--sub);margin-bottom:18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.bars{margin:10px 0 18px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;margin:8px 0;font-size:13.5px}
+.bar .t{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar .t span{display:block;height:100%;border-radius:6px}
+.bar .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--soft);font-weight:700;font-size:13px;color:#334}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:800;background:#fafbfd}
+.note{font-size:12.5px;color:var(--sub);background:#fafbfd;border-left:3px solid #c5cbe0;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout{background:#fff8e8;border:1px solid #f3dfae;border-radius:10px;padding:14px 18px;margin:14px 0}
+.callout b{color:#9a5b00}
+ul.clean{margin:6px 0 14px;padding-left:20px}
+ul.clean li{margin:4px 0}
+.ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ratio div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ratio b{display:block;font-size:22px;color:var(--jins)}
+.ratio span{font-size:12.5px;color:var(--sub)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.b-high{background:#e5f6f0;color:#127a5f}
+.b-sub{background:#eef1f8;color:#5b6478}
+.b-vh{background:#fde8eb;color:#b4233a}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0}
+.funnel div{color:#fff;text-align:center;padding:12px 10px;border-radius:8px;font-size:13.5px}
+.funnel b{display:block;font-size:20px}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.prod div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.prod h4{margin:0 0 6px;font-size:14.5px;color:var(--zoff)}
+.prod p{font-size:13.5px;margin:0;color:#3a4256}
+.sim{background:var(--soft);border-radius:12px;padding:20px 22px;margin-top:10px}
+.sim .ctl{margin:14px 0}
+.sim label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.sim input[type=range]{width:100%;accent-color:var(--zoff)}
+.sim input[type=number]{width:140px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px}
+.sim .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.sim .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.sim .out div{background:#fff;border-radius:10px;padding:12px 14px}
+.sim .out span{font-size:12px;color:var(--sub)}
+.sim .out b{display:block;font-size:22px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-weight:600}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--zoff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.conclusion{background:var(--accent);color:#fff}
+.conclusion h2 .n{background:var(--zoff)}
+.conclusion .steps li{border-color:rgba(255,255,255,.2)}
+.conclusion .note{background:rgba(255,255,255,.06);color:#c7cee0;border-left-color:var(--zoff)}
+.src{font-size:12px;color:var(--sub)}
+footer{text-align:center;color:var(--sub);font-size:12px}
+@media(max-width:640px){section{padding:22px 18px}.bar{grid-template-columns:110px 1fr 56px}.ratio{grid-template-columns:1fr}header h1{font-size:24px}table{font-size:12.5px}th,td{padding:8px}}
+@media print{body{background:#fff}section{break-inside:avoid}}
+
+.lang-jp{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif}
+.lang{display:none}.lang.on{display:block}
+.switch{position:fixed;top:16px;right:16px;z-index:10;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(15,23,42,.15)}
+.switch button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+.switch button.on{background:var(--accent);color:#fff}
+@media print{.switch{display:none}.lang{display:block!important;break-before:page}}
+</style>
+</head>
+<body>
+<div class="switch" role="tablist" aria-label="Language">
+  <button id="btnKR" class="on" onclick="setLang('kr')">한국어</button>
+  <button id="btnJP" onclick="setLang('jp')">日本語</button>
+</div>
+<div id="lang-kr" class="lang on">
+<header>
+  <div class="wrap">
+    <span class="tag">MARKET REPORT · NAVER SEO</span>
+    <h1>Zoff 한국 시장 검색 수요 및<br>NAVER SEO 마케팅 가능성 분석</h1>
+    <p>분석 기준: 2026년 12월 9일 제공 키워드 데이터</p>
+    <nav class="toc">
+      <a href="#s1">1. 검색 수요</a><a href="#s2">2. 브랜드 격차</a><a href="#s3">3. 시장 수요</a><a href="#s4">4. 구매 동기</a><a href="#s5">5. 기회</a><a href="#s6">6. SEO 전략</a><a href="#s7">7. 시뮬레이션</a><a href="#s8">8. 확인 사항</a><a href="#s9">9. 종합 평가</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="s1">
+  <h2><span class="n">1</span>전체 검색 수요 분석</h2>
+  <p>제공해 주신 네이버 키워드 데이터를 일본 안경 관련 일반 키워드, Zoff 브랜드 키워드, JINS 브랜드 키워드로 구분하면 다음과 같습니다.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">전체 키워드 검색량 합계</div><div class="v">10,250<small>건</small></div></div>
+    <div class="kpi"><div class="l">전체 예상 클릭 수 합계</div><div class="v">2,970<small>건</small></div></div>
+  </div>
+  <h3>검색 수요 구성</h3>
+  <div class="stack">
+    <div style="width:59.5%;background:var(--gen)">일본 안경 일반 59.5%</div>
+    <div style="width:35.1%;background:var(--jins)">JINS 35.1%</div>
+    <div style="width:5.4%;background:var(--zoff)"></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--gen)"></i>일본 안경 일반 6,100건</span><span><i style="background:var(--jins)"></i>JINS 3,600건</span><span><i style="background:var(--zoff)"></i>Zoff 550건 (5.4%)</span></div>
+  <table>
+    <tr><th>구분</th><th class="r">검색량</th><th class="r">예상 클릭 수</th><th class="r">비중</th></tr>
+    <tr><td>일본 안경 일반 키워드</td><td class="r">6,100</td><td class="r">1,820</td><td class="r">59.5%</td></tr>
+    <tr><td>Zoff 브랜드 키워드</td><td class="r">550</td><td class="r">140</td><td class="r">5.4%</td></tr>
+    <tr><td>JINS 브랜드 키워드</td><td class="r">3,600</td><td class="r">1,010</td><td class="r">35.1%</td></tr>
+    <tr class="total"><td>합계</td><td class="r">10,250</td><td class="r">2,970</td><td class="r">100%</td></tr>
+  </table>
+  <div class="note">※ 원본 수치를 월간 검색량으로 가정했습니다. 클릭 수는 제공된 CTR 20~30%를 적용한 예상치이며, 실제 유입 실적이나 순방문자 수가 아닙니다.</div>
+  <div class="callout"><b>핵심 포인트</b> — 특정 브랜드를 명시하지 않은 일반 키워드가 전체 검색량의 약 60%를 차지합니다.</div>
+  <p>Zoff의 브랜드 인지도는 낮지만, 일본 안경이라는 카테고리 자체에는 이미 검색 수요가 존재합니다. 따라서 브랜드를 직접 검색하는 고객뿐 아니라 일본 안경 구매에 관심을 보이는 고객에게 Zoff를 노출하는 전략을 검토할 수 있습니다.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Zoff와 JINS의 브랜드 검색량 격차</h2>
+  <div class="bars">
+    <div class="bar"><span>JINS</span><div class="t"><span style="width:100%;background:var(--jins)"></span></div><span class="num">3,600</span></div>
+    <div class="bar"><span>Zoff</span><div class="t"><span style="width:15.3%;background:var(--zoff)"></span></div><span class="num">550</span></div>
+  </div>
+  <p style="font-weight:700">제공된 브랜드명 포함 키워드 기준 약 6.55배 차이</p>
+  <h3>브랜드별 상세 검색량</h3>
+  <table>
+    <tr><th>JINS 키워드</th><th class="r">검색량</th><th>Zoff 키워드</th><th class="r">검색량</th></tr>
+    <tr><td>JINS 안경</td><td class="r">1,200</td><td>zoff 안경</td><td class="r">300</td></tr>
+    <tr><td>JINS</td><td class="r">400</td><td>zoff</td><td class="r">250</td></tr>
+    <tr><td>JINS 안경테</td><td class="r">100</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>진스 안경</td><td class="r">500</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>일본 진스 안경</td><td class="r">1,200</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>일본 jins</td><td class="r">200</td><td>—</td><td class="r">—</td></tr>
+    <tr class="total"><td>합계</td><td class="r">3,600</td><td>합계</td><td class="r">550</td></tr>
+  </table>
+  <div class="note">다만 JINS는 한글 및 영문 키워드가 모두 포함되어 있고, Zoff는 조프·조프 안경·일본 조프 등의 키워드가 빠져 있습니다. 따라서 6.55배를 양사의 실제 브랜드 인지도 격차로 확정할 수는 없습니다.</div>
+  <p>동일한 영문 키워드끼리 비교하더라도 다음과 같은 차이가 존재합니다.</p>
+  <div class="ratio">
+    <div><b>1.6배</b><span>브랜드 단독 검색 (JINS 우위)</span></div>
+    <div><b>4배</b><span>브랜드 + 안경 검색 (JINS 우위)</span></div>
+    <div><b>6.55배</b><span>제공된 브랜드 키워드 합산 (JINS 우위)</span></div>
+  </div>
+  <h3>검색량 격차가 의미하는 것</h3>
+  <p>JINS는 단순 브랜드명보다 안경이라는 구체적인 상품을 함께 검색하는 수요가 높습니다.</p>
+  <p>특히 '일본 진스 안경'과 '일본 jins'의 합산 검색량이 1,400건으로, JINS 관련 검색량의 약 38.9%를 차지합니다.</p>
+  <p>이는 JINS가 한국인에게 단순히 일본의 안경 브랜드로 알려져 있는 것을 넘어, 일본 현지에서 방문하거나 구매할 브랜드로 인식되고 있을 가능성을 보여줍니다.</p>
+  <p>반면 Zoff는 현재 데이터상 브랜드 자체에 대한 관심과 여행 중 방문을 목적으로 한 검색 수요가 충분히 형성되지 않은 것으로 보입니다.</p>
+  <div class="callout">즉, 두 브랜드의 차이는 단순한 인지도 차이뿐만 아니라 <b>일본 여행 쇼핑 목적지로서의 인식 차이</b>일 수 있습니다.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>일본 안경 및 선글라스 시장 수요</h2>
+  <p>브랜드명을 제외하고 일본 안경과 관련된 일반 검색 수요를 분석하면 다음과 같습니다.</p>
+  <div class="bars">
+    <div class="bar"><span>일본 안경테</span><div class="t"><span style="width:100%;background:var(--gen)"></span></div><span class="num">2,400</span></div>
+    <div class="bar"><span>일본 안경 브랜드</span><div class="t"><span style="width:83.3%;background:var(--gen)"></span></div><span class="num">2,000</span></div>
+    <div class="bar"><span>일본 안경</span><div class="t"><span style="width:58.3%;background:var(--gen)"></span></div><span class="num">1,400</span></div>
+    <div class="bar"><span>일본 안경점</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+    <div class="bar"><span>일본 안경 쇼핑</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+    <div class="bar"><span>일본 선글라스 쇼핑</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+  </div>
+  <table>
+    <tr><th>키워드</th><th class="r">검색량</th><th class="r">예상 클릭 수</th><th class="r">비중</th></tr>
+    <tr><td>일본 안경테</td><td class="r">2,400</td><td class="r">720</td><td class="r">39.3%</td></tr>
+    <tr><td>일본 안경 브랜드</td><td class="r">2,000</td><td class="r">600</td><td class="r">32.8%</td></tr>
+    <tr><td>일본 안경</td><td class="r">1,400</td><td class="r">420</td><td class="r">23.0%</td></tr>
+    <tr><td>일본 안경점</td><td class="r">100</td><td class="r">30</td><td class="r">1.6%</td></tr>
+    <tr><td>일본 안경 쇼핑</td><td class="r">100</td><td class="r">20</td><td class="r">1.6%</td></tr>
+    <tr><td>일본 선글라스 쇼핑</td><td class="r">100</td><td class="r">30</td><td class="r">1.6%</td></tr>
+    <tr class="total"><td>합계</td><td class="r">6,100</td><td class="r">1,820</td><td class="r">100%</td></tr>
+  </table>
+
+  <h3>3-1. 일본 안경테에 대한 높은 관심</h3>
+  <p>가장 검색량이 높은 키워드는 '일본 안경테'이며, 전체 일반 키워드의 39.3%를 차지합니다. 일본 안경테와 일본 안경 브랜드를 합산하면 4,400건으로, 전체 일반 키워드의 72.1%에 해당합니다.</p>
+  <p>이는 한국인 소비자가 일본 안경에 관심을 가지는 이유가 단순한 시력 교정보다는 다음과 같은 요소와 관련되어 있을 가능성을 보여줍니다.</p>
+  <ul class="clean">
+    <li>일본 안경 브랜드의 인지도 및 신뢰도</li>
+    <li>안경테 디자인 및 소재</li>
+    <li>패션 아이템으로서의 안경</li>
+    <li>일본 브랜드의 기술력과 품질에 대한 기대</li>
+    <li>국내에서 구매하기 어려운 상품에 대한 관심</li>
+  </ul>
+  <div class="note">다만 일본 안경테 검색 수요에는 금자안경, 가메만넨, 포나인즈 등 고급 안경 브랜드를 찾는 소비자도 포함될 수 있습니다. 전체 검색량을 Zoff의 잠재 구매 고객으로 해석해서는 안 됩니다.</div>
+
+  <h3>3-2. 일본 안경 쇼핑 문화의 형성 가능성</h3>
+  <p>'일본 안경 쇼핑', '일본 선글라스 쇼핑'처럼 직접적으로 쇼핑을 목적으로 하는 키워드는 합산 200건에 불과합니다. 반면 안경 및 브랜드를 탐색하는 키워드의 검색량은 상당히 높습니다. 이는 두 가지 관점에서 해석할 수 있습니다.</p>
+  <ul class="clean">
+    <li><b>첫째,</b> 일본 안경에 대한 관심은 이미 존재하지만, 아직 일본 여행의 필수 쇼핑 품목으로 충분히 정착하지 않았을 가능성이 있습니다.</li>
+    <li><b>둘째,</b> 소비자들이 '일본 안경 쇼핑'이라는 일반적인 표현보다 JINS처럼 구체적인 브랜드명을 직접 검색하고 있을 수 있습니다.</li>
+  </ul>
+  <p>따라서 단순히 기존 구매 수요를 확보하는 것뿐 아니라, 일본 안경을 새로운 여행 쇼핑 품목으로 인식시키는 마케팅에도 기회가 있다고 판단됩니다.</p>
+
+  <h3>3-3. 선글라스 시장의 가능성</h3>
+  <p>현재 제공된 데이터에서 '일본 선글라스 쇼핑'의 검색량은 100건으로 높지 않습니다. 그러나 해당 키워드 하나만으로 일본 선글라스 시장의 수요가 낮다고 판단하기는 어렵습니다. 추가적으로 조사할 필요가 있는 키워드는 다음과 같습니다.</p>
+  <table>
+    <tr><th>키워드 그룹</th><th>추가 조사 대상</th></tr>
+    <tr><td>일반 수요</td><td>일본 선글라스, 일본 선글라스 브랜드</td></tr>
+    <tr><td>여행 수요</td><td>오사카 선글라스, 도쿄 선글라스</td></tr>
+    <tr><td>가격 수요</td><td>일본 선글라스 가격, 일본 선글라스 추천</td></tr>
+    <tr><td>브랜드 수요</td><td>JINS 선글라스, Zoff 선글라스</td></tr>
+    <tr><td>기능성 수요</td><td>일본 변색렌즈, 일본 컬러렌즈 안경</td></tr>
+    <tr><td>계절 수요</td><td>일본 여름 쇼핑, 일본 여행 선글라스</td></tr>
+  </table>
+  <p>선글라스는 도수 안경과 달리 시력 교정이 필요하지 않은 소비자도 구매할 수 있습니다. 구매 절차가 비교적 간단하고 패션 아이템으로 접근할 수 있어 관광객 대상 마케팅에 적합한 상품입니다. 특히 여름철을 중심으로 계절별 검색량 변화를 확인할 필요가 있습니다.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>한국인은 왜 일본에서 안경을 구매하는가?</h2>
+  <p>한국은 안경 가격, 제작 속도, 접근성, 사후관리 측면에서 이미 경쟁력이 높은 시장입니다. 따라서 한국인 관광객이 일본에서 안경을 구매하는 이유를 단순히 저렴한 가격만으로 설명하기는 어렵습니다.</p>
+  <p>2026년 9월 21일 한국경제에서도 일본 여행객들의 쇼핑 품목이 개인의 취향에 맞는 상품으로 세분화되면서 안경이 새로운 쇼핑 품목으로 주목받고 있다고 보도했습니다. <span class="src">(출처: 한국경제)</span></p>
+  <h3>예상되는 주요 구매 동기</h3>
+  <table>
+    <tr><th>구매 동기</th><th>세부 내용</th><th>Zoff 활용 가능성</th></tr>
+    <tr><td>브랜드 가치</td><td>일본 유명 브랜드에 대한 관심</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>가격 대비 만족도</td><td>브랜드 상품을 합리적인 가격에 구매</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>디자인</td><td>국내에서 접하기 어려운 디자인</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>기능성</td><td>경량, 변색, 컬러 렌즈 등</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>희소성</td><td>일본 한정 상품 및 캐릭터 협업</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>환율 및 면세</td><td>현지 구매 시 가격 혜택</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>쇼핑 경험</td><td>여행 중 직접 안경을 착용하고 구매</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>제작 속도</td><td>여행 일정 중 수령 가능</td><td><span class="badge b-sub">보조적 요소</span></td></tr>
+  </table>
+  <div class="note">※ 구매 동기는 공개 자료와 소비자 행동을 바탕으로 분석한 가설이며, 실제 구매자 설문 결과는 아닙니다.</div>
+  <h3>JINS가 한국인에게 인기를 얻은 이유</h3>
+  <p>JINS는 한국인 소비자가 일본에서 안경을 구매할 수 있는 비교적 명확한 명분을 제공하고 있습니다. 대표적으로 기본 굴절률 1.60 비구면 렌즈를 추가 비용 없이 제공하며, 표시 가격에 기본 렌즈가 포함되는 정책을 운영하고 있습니다. <span class="src">(출처: JINS 공식 사이트)</span></p>
+  <p>여기에 자체 브랜드 상품, 기능성 안경, 한국어 구매 후기 및 여행 콘텐츠 등이 결합되면서 소비자의 구매 부담을 낮추고 있습니다.</p>
+  <p>결국 JINS는 단순히 저렴한 안경점이라기보다 합리적인 가격에 일본 브랜드 안경을 구매할 수 있는 쇼핑 장소로 인식되고 있을 가능성이 높습니다. Zoff 역시 유사한 SPA 사업 구조를 갖추고 있으므로, 적절한 차별화 요소를 확보하면 이러한 구매 수요의 일부를 유입시킬 수 있습니다.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Zoff의 한국 시장 마케팅 기회</h2>
+  <h3>5-1. 이미 형성된 시장에 진입할 수 있음</h3>
+  <p>Zoff의 가장 큰 기회는 JINS가 이미 일본 안경 쇼핑이라는 소비 카테고리를 형성하는 데 기여했다는 점입니다.</p>
+  <div class="funnel">
+    <div style="width:100%;background:var(--gen)">일본 안경에 대한 관심<b>6,100건</b>일반 키워드 검색량</div>
+    <div style="width:70%;background:var(--jins)">JINS<b>3,600건</b>브랜드 검색량</div>
+    <div style="width:40%;background:var(--zoff)">Zoff<b>550건</b>브랜드 검색량</div>
+  </div>
+  <p class="src" style="text-align:center">검색 수요의 구조를 표현한 개념도이며 실제 고객 이동 경로는 아님</p>
+  <p>JINS와 Zoff의 브랜드 검색량 합계 4,150건 중 Zoff가 차지하는 비중은 13.3%입니다. 이는 실제 시장점유율은 아니지만, 제공된 키워드 안에서는 Zoff의 브랜드 검색 노출을 확대할 여지가 크다는 것을 보여줍니다.</p>
+  <p>일본 안경에 관심 있는 소비자에게 Zoff의 상품과 구매 장점을 전달하고, JINS 이외의 선택지로 인식시킬 필요가 있습니다.</p>
+  <h3>5-2. Zoff가 활용할 수 있는 상품 경쟁력</h3>
+  <div class="prod">
+    <div><h4>Zoff SMART</h4><p>가장 가벼운 모델 기준 안경테 무게 6.8g. 장시간 착용하는 소비자에게 경량성과 편안함을 강조할 수 있습니다.</p></div>
+    <div><h4>Zoff NIGHT&amp;DAY</h4><p>일반 안경과 선글라스를 하나의 제품으로 사용할 수 있는 탈부착 방식의 상품으로, 여행객에게 실용적인 구매 명분을 제공할 수 있습니다.</p></div>
+    <div><h4>컬러 렌즈 및 변색 렌즈</h4><p>소비자가 원하는 색상과 안경테를 조합해 자신만의 패션 안경을 제작할 수 있습니다.</p></div>
+    <div><h4>캐릭터 및 브랜드 콜라보</h4><p>독점 디자인과 한정 상품을 활용해 한국에서 구매하기 어려운 제품이라는 방문 명분을 만들 수 있습니다. 실제 판매 중인 상품을 확인한 후 홍보할 필요가 있습니다.</p></div>
+  </div>
+  <p>Zoff 공식 관광객 안내에 따르면 기본 렌즈 포함 5,500엔부터 구매할 수 있으며, 조건에 따라 결제 후 최단 30분에 수령할 수 있습니다. 한국어 구매 안내도 이미 제공하고 있습니다. <span class="src">(출처: Zoff 공식 온라인 스토어)</span></p>
+  <div class="callout">이러한 요소들을 단순 브랜드 소개가 아닌 <b>구체적인 구매 이유</b>로 전달하는 것이 중요합니다.</div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>NAVER SEO 마케팅 전략</h2>
+  <p>Zoff 자체의 브랜드 검색량이 낮은 상황에서 Zoff 관련 키워드만 집중적으로 공략하는 것은 효율이 제한적일 수 있습니다. 따라서 초기에는 일본 안경 일반 키워드를 중심으로 소비자에게 접근하고, 점차 Zoff 브랜드 검색 수요를 확대하는 전략이 적합합니다.</p>
+  <table>
+    <tr><th>전략</th><th>주요 키워드</th><th>목적</th></tr>
+    <tr><td>카테고리 SEO</td><td>일본 안경테, 일본 안경 브랜드, 일본 안경</td><td>신규 고객 유입</td></tr>
+    <tr><td>비교형 SEO</td><td>일본 안경 브랜드 비교, JINS Zoff 비교</td><td>경쟁 브랜드 수요 흡수</td></tr>
+    <tr><td>브랜드 SEO</td><td>Zoff, Zoff 안경, 조프 안경</td><td>브랜드 인지도 확보</td></tr>
+    <tr><td>구매형 SEO</td><td>Zoff 가격, 면세, 할인쿠폰</td><td>실제 방문 및 구매 유도</td></tr>
+    <tr><td>상품형 SEO</td><td>일본 선글라스, 경량 안경, 변색 렌즈</td><td>신규 구매 목적 형성</td></tr>
+    <tr><td>지역형 SEO</td><td>오사카 안경점, 도쿄 안경 쇼핑</td><td>관광객 매장 방문 유도</td></tr>
+  </table>
+  <h3>콘텐츠 제작 방향</h3>
+  <table>
+    <tr><th>콘텐츠 주제</th><th>핵심 목적</th></tr>
+    <tr><td>일본 안경 브랜드 추천 및 비교</td><td>일반 검색 수요 확보</td></tr>
+    <tr><td>일본에서 안경을 구매하는 이유</td><td>일본 안경 쇼핑에 대한 관심 형성</td></tr>
+    <tr><td>JINS와 Zoff 가격·상품 비교</td><td>브랜드 비교 고객 확보</td></tr>
+    <tr><td>Zoff 인기 안경테 및 추천 상품</td><td>구체적인 구매 동기 제공</td></tr>
+    <tr><td>일본 Zoff 안경 구매 후기</td><td>구매 과정 및 신뢰도 확보</td></tr>
+    <tr><td>일본 선글라스·컬러 렌즈 쇼핑</td><td>패션 소비층 확대</td></tr>
+    <tr><td>오사카 Zoff 매장 및 면세 안내</td><td>실제 매장 방문 유도</td></tr>
+  </table>
+  <p>초기 3개월간은 카테고리 키워드와 비교형 콘텐츠를 통해 유입을 확보하면서, 실제 체험 후기 및 상품 추천 콘텐츠를 병행하는 것이 좋겠습니다.</p>
+  <h3>권장 콘텐츠 구성 비율 <span class="src">(초기 캠페인 권장 배분 비율)</span></h3>
+  <div class="stack">
+    <div style="width:40%;background:var(--gen)">40%</div>
+    <div style="width:30%;background:var(--zoff)">30%</div>
+    <div style="width:20%;background:var(--jins)">20%</div>
+    <div style="width:10%;background:#8a93a8">10%</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--gen)"></i>일본 안경 일반·정보형</span><span><i style="background:var(--zoff)"></i>실제 구매 후기·상품 소개</span><span><i style="background:var(--jins)"></i>브랜드 비교형</span><span><i style="background:#8a93a8"></i>매장·면세·프로모션</span></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>예상 SEO 유입 및 구매 전환 시뮬레이션</h2>
+  <p>현재 일본 안경 일반 키워드와 Zoff 브랜드 키워드를 합산하면 6,650건입니다. 제공된 예상 CTR을 적용한 클릭 수는 월 1,960건이지만, 모든 키워드에서 상위 노출을 확보한다는 가정이므로 초기 성과 목표로 설정하기에는 공격적입니다.</p>
+  <p>실제 검색 수요의 일부를 캠페인 콘텐츠로 확보한다고 가정하여 시뮬레이션하면 다음과 같습니다.</p>
+  <div class="sim">
+    <b>NAVER SEO 예상 성과 시뮬레이션</b><br><span class="src">월간 검색량 6,650건 기준 · 가정에 따른 예상치</span>
+    <div class="ctl"><label>검색 수요 대비 콘텐츠 유입률 <span id="vIn">10%</span></label><input type="range" id="rIn" min="1" max="30" value="10"><div class="ticks"><span>1%</span><span>10%</span><span>20%</span><span>30%</span></div></div>
+    <div class="ctl"><label>콘텐츠 유입 대비 실제 구매 전환율 <span id="vCv">3%</span></label><input type="range" id="rCv" min="1" max="10" value="3"><div class="ticks"><span>1%</span><span>5%</span><span>10%</span></div></div>
+    <div class="ctl"><label>평균 구매 객단가 (엔)</label><input type="number" id="rAov" value="10000" min="0" step="500"></div>
+    <div class="out">
+      <div><span>월 예상 유입</span><b id="oIn">665건</b></div>
+      <div><span>월 예상 구매</span><b id="oCv">약 20건</b></div>
+      <div><span>월 예상 구매 매출</span><b id="oRev">199,500엔</b></div>
+      <div><span>연간 환산 구매 매출</span><b id="oYr">2,394,000엔</b></div>
+    </div>
+  </div>
+  <div class="note">검색 순위, 유입률, 구매율 및 객단가에 대한 실제 실적이 없는 상태의 시뮬레이션입니다. 연간 매출은 동일 성과가 12개월간 유지된다는 가정이며, 수익이 아닌 총 구매 매출입니다.</div>
+  <p>또한 SEO의 효과는 콘텐츠를 직접 클릭한 고객의 구매에만 국한되지 않습니다. 브랜드를 처음 인지한 후 일본 여행 중 매장을 방문하거나, Zoff를 별도로 검색하는 간접적인 효과도 발생할 수 있습니다.</p>
+  <p>한국인 전용 쿠폰이나 전용 QR을 제공하면 이러한 오프라인 구매 전환을 측정하는 데 도움이 됩니다.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>마케팅 진행 전 Zoff 측에 확인할 사항</h2>
+  <table>
+    <tr><th>요청 자료</th><th>확인 목적</th><th>중요도</th></tr>
+    <tr><td>한국인 고객 월별 구매 실적</td><td>현재 시장 규모 파악</td><td><span class="badge b-vh">매우 높음</span></td></tr>
+    <tr><td>한국인 인기 구매 상품 TOP 10</td><td>실제 구매 동기 확인</td><td><span class="badge b-vh">매우 높음</span></td></tr>
+    <tr><td>한국인 평균 구매 객단가</td><td>예상 매출 산정</td><td><span class="badge b-vh">매우 높음</span></td></tr>
+    <tr><td>안경·안경테·선글라스 판매 비중</td><td>핵심 홍보 상품 결정</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>한국인 고객의 주요 방문 매장</td><td>지역별 홍보 전략</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>한국인 전용 쿠폰 제공 가능 여부</td><td>경쟁사 대비 차별화 및 성과 측정</td><td><span class="badge b-vh">매우 높음</span></td></tr>
+    <tr><td>일본 한정 및 독점 상품 정보</td><td>신규 구매 수요 창출</td><td><span class="badge b-high">높음</span></td></tr>
+    <tr><td>귀국 후 A/S 대응 범위</td><td>구매 불안 요소 해소</td><td><span class="badge b-high">높음</span></td></tr>
+  </table>
+  <p>특히 한국인 전용 혜택을 제공할 수 있다면 NAVER SEO 콘텐츠가 단순한 정보 전달에서 실제 매장 방문을 유도하는 수단으로 발전할 수 있습니다.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>종합 평가</h2>
+  <table>
+    <tr><th>평가 항목</th><th>분석 결과</th></tr>
+    <tr><td>일본 안경 시장 검색 수요</td><td>이미 존재함</td></tr>
+    <tr><td>일본 안경 쇼핑 문화</td><td>추가 확대 가능성 있음</td></tr>
+    <tr><td>Zoff의 한국 내 검색 인지도</td><td>경쟁사 대비 낮음</td></tr>
+    <tr><td>JINS의 선점 효과</td><td>존재할 가능성이 높음</td></tr>
+    <tr><td>일반 키워드를 통한 신규 고객 확보</td><td>가능성 높음</td></tr>
+    <tr><td>선글라스 시장</td><td>추가 키워드 및 계절별 수요 조사 필요</td></tr>
+    <tr><td>NAVER SEO 마케팅</td><td>초기 테스트 진행 가치 있음</td></tr>
+    <tr><td>실제 구매 전환</td><td>상품 차별화 및 구매 혜택 확보 필요</td></tr>
+  </table>
+</section>
+
+<section class="conclusion">
+  <h2><span class="n">✓</span>최종 결론</h2>
+  <p>현재 네이버 검색량을 기반으로 판단했을 때, Zoff의 한국 시장 마케팅은 충분히 검토할 가치가 있습니다.</p>
+  <p>일본 안경 관련 일반 키워드에서 월 6,100건의 검색 수요가 확인되며, 경쟁사인 JINS 역시 상당한 브랜드 검색 수요를 확보하고 있습니다. 이는 한국 소비자에게 일본 안경이라는 상품 카테고리가 이미 일정 수준 형성되어 있음을 보여줍니다.</p>
+  <p>다만 Zoff는 상대적으로 낮은 브랜드 인지도를 보이고 있어, 단순한 브랜드 홍보보다 일본 안경에 관심 있는 소비자가 Zoff를 새로운 구매 선택지로 인식하도록 만드는 전략이 필요합니다.</p>
+  <p><b>핵심은 세 단계입니다.</b></p>
+  <ol class="steps">
+    <li>일본 여행에서 안경을 구매할 이유를 만든다.</li>
+    <li>일본 안경 브랜드 중 Zoff를 선택할 이유를 만든다.</li>
+    <li>실제 일본 매장에서 Zoff를 구매할 혜택을 제공한다.</li>
+  </ol>
+  <p>이 세 가지가 결합된다면 NAVER SEO를 통한 브랜드 인지도 확대와 오프라인 매장 방문 유도를 동시에 추진할 수 있을 것으로 판단됩니다.</p>
+  <div class="note">다만 현 단계에서는 검색량의 장기적인 증감 추이, 양사의 동일 조건 키워드 비교, 실제 한국인 구매 실적이 확보되지 않았으므로 대규모 마케팅보다는 3개월간의 초기 SEO 캠페인을 통해 수요와 구매 전환을 검증하는 방식을 권장합니다.</div>
+</section>
+
+<footer>참고: 한국경제(2026.9.21) · JINS 공식 사이트 · Zoff 공식 온라인 스토어 관광객 안내</footer>
+</div>
+
+</div>
+<div id="lang-jp" class="lang lang-jp">
+<header>
+  <div class="wrap">
+    <span class="tag">MARKET REPORT · NAVER SEO</span>
+    <h1>Zoff 韓国市場における検索需要および<br>NAVER SEOマーケティングの可能性分析</h1>
+    <p>分析基準：2026年12月9日提供のキーワードデータ</p>
+    <nav class="toc">
+      <a href="#js1">1. 検索需要</a><a href="#js2">2. ブランド格差</a><a href="#js3">3. 市場需要</a><a href="#js4">4. 購入動機</a><a href="#js5">5. 機会</a><a href="#js6">6. SEO戦略</a><a href="#js7">7. シミュレーション</a><a href="#js8">8. 確認事項</a><a href="#js9">9. 総合評価</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="js1">
+  <h2><span class="n">1</span>全体の検索需要分析</h2>
+  <p>ご提供いただいたNAVERのキーワードデータを「日本のメガネ関連の一般キーワード」「Zoffブランドキーワード」「JINSブランドキーワード」に分類すると、以下のとおりです。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">全キーワード検索数 合計</div><div class="v">10,250<small>件</small></div></div>
+    <div class="kpi"><div class="l">全体の予想クリック数 合計</div><div class="v">2,970<small>件</small></div></div>
+  </div>
+  <h3>検索需要の構成</h3>
+  <div class="stack">
+    <div style="width:59.5%;background:var(--gen)">日本のメガネ（一般）59.5%</div>
+    <div style="width:35.1%;background:var(--jins)">JINS 35.1%</div>
+    <div style="width:5.4%;background:var(--zoff)"></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--gen)"></i>日本のメガネ（一般）6,100件</span><span><i style="background:var(--jins)"></i>JINS 3,600件</span><span><i style="background:var(--zoff)"></i>Zoff 550件（5.4%）</span></div>
+  <table>
+    <tr><th>区分</th><th class="r">検索数</th><th class="r">予想クリック数</th><th class="r">構成比</th></tr>
+    <tr><td>日本のメガネ 一般キーワード</td><td class="r">6,100</td><td class="r">1,820</td><td class="r">59.5%</td></tr>
+    <tr><td>Zoff ブランドキーワード</td><td class="r">550</td><td class="r">140</td><td class="r">5.4%</td></tr>
+    <tr><td>JINS ブランドキーワード</td><td class="r">3,600</td><td class="r">1,010</td><td class="r">35.1%</td></tr>
+    <tr class="total"><td>合計</td><td class="r">10,250</td><td class="r">2,970</td><td class="r">100%</td></tr>
+  </table>
+  <div class="note">※ 元データの数値は月間検索数と仮定しています。クリック数は提供されたCTR 20〜30%を適用した予測値であり、実際の流入実績やユニーク訪問者数ではありません。</div>
+  <div class="callout"><b>注目ポイント</b> — 特定のブランドを含まない一般キーワードが、全検索数の約60%を占めています。</div>
+  <p>Zoffのブランド認知度は低いものの、「日本のメガネ」というカテゴリー自体にはすでに検索需要が存在します。そのため、ブランド名で直接検索する顧客だけでなく、日本でのメガネ購入に関心を持つ顧客にZoffを露出させる戦略を検討できます。</p>
+</section>
+
+<section id="js2">
+  <h2><span class="n">2</span>ZoffとJINSのブランド検索数の格差</h2>
+  <div class="bars">
+    <div class="bar"><span>JINS</span><div class="t"><span style="width:100%;background:var(--jins)"></span></div><span class="num">3,600</span></div>
+    <div class="bar"><span>Zoff</span><div class="t"><span style="width:15.3%;background:var(--zoff)"></span></div><span class="num">550</span></div>
+  </div>
+  <p style="font-weight:700">提供されたブランド名を含むキーワード基準で 約6.55倍の差</p>
+  <h3>ブランド別の検索数詳細</h3>
+  <table>
+    <tr><th>JINS キーワード</th><th class="r">検索数</th><th>Zoff キーワード</th><th class="r">検索数</th></tr>
+    <tr><td>JINS 안경<br><span class="src">（JINS メガネ）</span></td><td class="r">1,200</td><td>zoff 안경<br><span class="src">（zoff メガネ）</span></td><td class="r">300</td></tr>
+    <tr><td>JINS</td><td class="r">400</td><td>zoff</td><td class="r">250</td></tr>
+    <tr><td>JINS 안경테<br><span class="src">（JINS メガネフレーム）</span></td><td class="r">100</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>진스 안경<br><span class="src">（ジンズ メガネ／ハングル表記）</span></td><td class="r">500</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>일본 진스 안경<br><span class="src">（日本 ジンズ メガネ）</span></td><td class="r">1,200</td><td>—</td><td class="r">—</td></tr>
+    <tr><td>일본 jins<br><span class="src">（日本 jins）</span></td><td class="r">200</td><td>—</td><td class="r">—</td></tr>
+    <tr class="total"><td>合計</td><td class="r">3,600</td><td>合計</td><td class="r">550</td></tr>
+  </table>
+  <div class="note">ただし、JINSはハングル・英字の両方のキーワードが含まれている一方、Zoffは「조프（ゾフ）」「조프 안경（ゾフ メガネ）」「일본 조프（日本 ゾフ）」などのキーワードが含まれていません。そのため、6.55倍という数値を両社の実際のブランド認知度の差と断定することはできません。</div>
+  <p>同じ英字キーワード同士で比較しても、以下のような差が見られます。</p>
+  <div class="ratio">
+    <div><b>1.6倍</b><span>ブランド名単独の検索（JINSが上回る）</span></div>
+    <div><b>4倍</b><span>ブランド名＋メガネの検索（JINSが上回る）</span></div>
+    <div><b>6.55倍</b><span>提供されたブランドキーワードの合計（JINSが上回る）</span></div>
+  </div>
+  <h3>検索数の格差が意味すること</h3>
+  <p>JINSは、ブランド名単体よりも「メガネ」という具体的な商品と組み合わせた検索需要が高くなっています。</p>
+  <p>特に「일본 진스 안경（日本 ジンズ メガネ）」と「일본 jins（日本 jins）」の合計検索数は1,400件で、JINS関連検索数の約38.9%を占めています。</p>
+  <p>これは、JINSが韓国人にとって単なる日本のメガネブランドとして知られているだけでなく、日本現地で訪問・購入するブランドとして認識されている可能性を示しています。</p>
+  <p>一方Zoffは、現在のデータ上では、ブランド自体への関心や旅行中の来店を目的とした検索需要が十分に形成されていないと見られます。</p>
+  <div class="callout">つまり、両ブランドの差は単なる認知度の差だけでなく、<b>日本旅行におけるショッピング目的地としての認識の差</b>である可能性があります。</div>
+</section>
+
+<section id="js3">
+  <h2><span class="n">3</span>日本のメガネ・サングラス市場の需要</h2>
+  <p>ブランド名を除いた、日本のメガネに関する一般的な検索需要を分析すると以下のとおりです。</p>
+  <div class="bars">
+    <div class="bar"><span>日本 メガネフレーム</span><div class="t"><span style="width:100%;background:var(--gen)"></span></div><span class="num">2,400</span></div>
+    <div class="bar"><span>日本 メガネブランド</span><div class="t"><span style="width:83.3%;background:var(--gen)"></span></div><span class="num">2,000</span></div>
+    <div class="bar"><span>日本 メガネ</span><div class="t"><span style="width:58.3%;background:var(--gen)"></span></div><span class="num">1,400</span></div>
+    <div class="bar"><span>日本 メガネ店</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+    <div class="bar"><span>日本 メガネ ショッピング</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+    <div class="bar"><span>日本 サングラス ショッピング</span><div class="t"><span style="width:4.2%;background:var(--gen)"></span></div><span class="num">100</span></div>
+  </div>
+  <table>
+    <tr><th>キーワード（韓国語原文）</th><th class="r">検索数</th><th class="r">予想クリック数</th><th class="r">構成比</th></tr>
+    <tr><td>일본 안경테<br><span class="src">（日本 メガネフレーム）</span></td><td class="r">2,400</td><td class="r">720</td><td class="r">39.3%</td></tr>
+    <tr><td>일본 안경 브랜드<br><span class="src">（日本 メガネブランド）</span></td><td class="r">2,000</td><td class="r">600</td><td class="r">32.8%</td></tr>
+    <tr><td>일본 안경<br><span class="src">（日本 メガネ）</span></td><td class="r">1,400</td><td class="r">420</td><td class="r">23.0%</td></tr>
+    <tr><td>일본 안경점<br><span class="src">（日本 メガネ店）</span></td><td class="r">100</td><td class="r">30</td><td class="r">1.6%</td></tr>
+    <tr><td>일본 안경 쇼핑<br><span class="src">（日本 メガネ ショッピング）</span></td><td class="r">100</td><td class="r">20</td><td class="r">1.6%</td></tr>
+    <tr><td>일본 선글라스 쇼핑<br><span class="src">（日本 サングラス ショッピング）</span></td><td class="r">100</td><td class="r">30</td><td class="r">1.6%</td></tr>
+    <tr class="total"><td>合計</td><td class="r">6,100</td><td class="r">1,820</td><td class="r">100%</td></tr>
+  </table>
+
+  <h3>3-1. 日本のメガネフレームへの高い関心</h3>
+  <p>最も検索数が多いキーワードは「일본 안경테（日本 メガネフレーム）」で、一般キーワード全体の39.3%を占めています。「日本 メガネフレーム」と「日本 メガネブランド」を合わせると4,400件となり、一般キーワード全体の72.1%に相当します。</p>
+  <p>これは、韓国人消費者が日本のメガネに関心を持つ理由が、単なる視力矯正よりも次のような要素に関連している可能性を示しています。</p>
+  <ul class="clean">
+    <li>日本のメガネブランドの知名度と信頼性</li>
+    <li>フレームのデザインや素材</li>
+    <li>ファッションアイテムとしてのメガネ</li>
+    <li>日本ブランドの技術力・品質への期待</li>
+    <li>韓国国内では購入しにくい商品への関心</li>
+  </ul>
+  <div class="note">ただし「日本 メガネフレーム」の検索需要には、金子眼鏡、カメマンネン（KAMEMANNEN）、999.9（フォーナインズ）などの高級メガネブランドを探す消費者も含まれている可能性があります。検索数全体をZoffの潜在購入顧客として解釈すべきではありません。</div>
+
+  <h3>3-2. 日本でのメガネショッピング文化の形成可能性</h3>
+  <p>「日本 メガネ ショッピング」「日本 サングラス ショッピング」のように、直接的にショッピングを目的とするキーワードは合計200件にとどまります。一方で、メガネやブランドを探すキーワードの検索数はかなり多くなっています。これは2つの観点から解釈できます。</p>
+  <ul class="clean">
+    <li><b>第一に、</b>日本のメガネへの関心はすでに存在するものの、日本旅行の定番ショッピング品目としてはまだ十分に定着していない可能性があります。</li>
+    <li><b>第二に、</b>消費者が「日本 メガネ ショッピング」という一般的な表現よりも、JINSのような具体的なブランド名を直接検索している可能性があります。</li>
+  </ul>
+  <p>したがって、既存の購入需要を取り込むだけでなく、日本のメガネを新たな旅行ショッピング品目として認知させるマーケティングにも機会があると判断されます。</p>
+
+  <h3>3-3. サングラス市場の可能性</h3>
+  <p>現在提供されているデータでは、「日本 サングラス ショッピング」の検索数は100件と多くありません。しかし、このキーワード1つだけで日本のサングラス市場の需要が低いと判断するのは困難です。追加で調査すべきキーワードは以下のとおりです。</p>
+  <table>
+    <tr><th>キーワードグループ</th><th>追加調査対象</th></tr>
+    <tr><td>一般需要</td><td>日本 サングラス、日本 サングラスブランド</td></tr>
+    <tr><td>旅行需要</td><td>大阪 サングラス、東京 サングラス</td></tr>
+    <tr><td>価格需要</td><td>日本 サングラス 価格、日本 サングラス おすすめ</td></tr>
+    <tr><td>ブランド需要</td><td>JINS サングラス、Zoff サングラス</td></tr>
+    <tr><td>機能性需要</td><td>日本 調光レンズ、日本 カラーレンズ メガネ</td></tr>
+    <tr><td>季節需要</td><td>日本 夏 ショッピング、日本旅行 サングラス</td></tr>
+  </table>
+  <p class="src">※ 実際の調査は韓国語キーワードで行う必要があります。</p>
+  <p>サングラスは度付きメガネと異なり、視力矯正が不要な消費者でも購入できます。購入手続きが比較的簡単で、ファッションアイテムとして訴求できるため、観光客向けマーケティングに適した商品です。特に夏場を中心に、季節ごとの検索数の変化を確認する必要があります。</p>
+</section>
+
+<section id="js4">
+  <h2><span class="n">4</span>韓国人はなぜ日本でメガネを購入するのか？</h2>
+  <p>韓国は、メガネの価格、製作スピード、アクセスのしやすさ、アフターサービスの面ですでに競争力の高い市場です。そのため、韓国人観光客が日本でメガネを購入する理由を、単に価格の安さだけで説明するのは困難です。</p>
+  <p>2026年9月21日付の韓国経済新聞でも、日本旅行者のショッピング品目が個人の好みに合わせた商品へと細分化する中で、メガネが新たなショッピング品目として注目されていると報じています。<span class="src">（出典：韓国経済新聞）</span></p>
+  <h3>想定される主な購入動機</h3>
+  <table>
+    <tr><th>購入動機</th><th>詳細</th><th>Zoffの活用可能性</th></tr>
+    <tr><td>ブランド価値</td><td>日本の有名ブランドへの関心</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>価格満足度</td><td>ブランド商品を手頃な価格で購入</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>デザイン</td><td>韓国国内では出会いにくいデザイン</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>機能性</td><td>軽量、調光、カラーレンズなど</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>希少性</td><td>日本限定商品やキャラクターコラボ</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>為替・免税</td><td>現地購入時の価格メリット</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>ショッピング体験</td><td>旅行中に実際にかけて試して購入</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>製作スピード</td><td>旅行日程中に受け取りが可能</td><td><span class="badge b-sub">補助的要素</span></td></tr>
+  </table>
+  <div class="note">※ 購入動機は公開資料と消費者行動をもとに分析した仮説であり、実際の購入者アンケート結果ではありません。</div>
+  <h3>JINSが韓国人に人気を得た理由</h3>
+  <p>JINSは、韓国人消費者が日本でメガネを購入する比較的明確な理由を提供しています。代表的な例として、屈折率1.60の非球面レンズを追加料金なしで提供し、表示価格に標準レンズが含まれる価格体系を採用しています。<span class="src">（出典：JINS公式サイト）</span></p>
+  <p>さらに、自社ブランド商品、機能性メガネ、韓国語の購入レビューや旅行コンテンツなどが組み合わさることで、消費者の購入ハードルを下げています。</p>
+  <p>結果としてJINSは、単なる安いメガネ店というよりも、手頃な価格で日本ブランドのメガネを購入できるショッピングスポットとして認識されている可能性が高いと考えられます。Zoffも同様のSPA型ビジネスモデルを有しているため、適切な差別化要素を確保できれば、こうした購入需要の一部を取り込むことが可能です。</p>
+</section>
+
+<section id="js5">
+  <h2><span class="n">5</span>Zoffの韓国市場におけるマーケティング機会</h2>
+  <h3>5-1. すでに形成された市場に参入できる</h3>
+  <p>Zoffにとって最大の機会は、JINSがすでに「日本でのメガネショッピング」という消費カテゴリーの形成に貢献している点です。</p>
+  <div class="funnel">
+    <div style="width:100%;background:var(--gen)">日本のメガネへの関心<b>6,100件</b>一般キーワード検索数</div>
+    <div style="width:70%;background:var(--jins)">JINS<b>3,600件</b>ブランド検索数</div>
+    <div style="width:40%;background:var(--zoff)">Zoff<b>550件</b>ブランド検索数</div>
+  </div>
+  <p class="src" style="text-align:center">検索需要の構造を表した概念図であり、実際の顧客の移動経路ではありません</p>
+  <p>JINSとZoffのブランド検索数の合計4,150件のうち、Zoffが占める割合は13.3%です。これは実際の市場シェアではありませんが、提供されたキーワードの範囲内では、Zoffのブランド検索露出を拡大する余地が大きいことを示しています。</p>
+  <p>日本のメガネに関心のある消費者にZoffの商品と購入メリットを伝え、JINS以外の選択肢として認識してもらう必要があります。</p>
+  <h3>5-2. Zoffが活用できる商品競争力</h3>
+  <div class="prod">
+    <div><h4>Zoff SMART</h4><p>最軽量モデルでフレーム重量6.8g。長時間かける消費者に向けて、軽さと快適さを訴求できます。</p></div>
+    <div><h4>Zoff NIGHT&amp;DAY</h4><p>メガネとサングラスを1本で使い分けられる着脱式の商品で、旅行者にとって実用的な購入理由を提供できます。</p></div>
+    <div><h4>カラーレンズ・調光レンズ</h4><p>好みのカラーとフレームを組み合わせて、自分だけのファッションメガネを作ることができます。</p></div>
+    <div><h4>キャラクター・ブランドコラボ</h4><p>独占デザインや限定商品を活用し、「韓国では買えない商品」という来店理由をつくれます。実際に販売中の商品を確認したうえで訴求する必要があります。</p></div>
+  </div>
+  <p>Zoff公式の観光客向け案内によると、標準レンズ込みで5,500円から購入でき、条件によってはお会計後最短30分で受け取りが可能です。韓国語での購入案内もすでに提供されています。<span class="src">（出典：Zoff公式オンラインストア）</span></p>
+  <div class="callout">これらの要素を単なるブランド紹介ではなく、<b>具体的な購入理由</b>として伝えることが重要です。</div>
+</section>
+
+<section id="js6">
+  <h2><span class="n">6</span>NAVER SEOマーケティング戦略</h2>
+  <p>Zoff自体のブランド検索数が少ない状況で、Zoff関連キーワードのみに集中して取り組むのは効率が限られる可能性があります。そのため、初期は日本のメガネに関する一般キーワードを中心に消費者へアプローチし、段階的にZoffのブランド検索需要を拡大していく戦略が適しています。</p>
+  <table>
+    <tr><th>戦略</th><th>主なキーワード（日本語訳）</th><th>目的</th></tr>
+    <tr><td>カテゴリーSEO</td><td>日本 メガネフレーム、日本 メガネブランド、日本 メガネ</td><td>新規顧客の流入</td></tr>
+    <tr><td>比較型SEO</td><td>日本 メガネブランド 比較、JINS Zoff 比較</td><td>競合ブランド需要の取り込み</td></tr>
+    <tr><td>ブランドSEO</td><td>Zoff、Zoff メガネ、조프 안경（ゾフ メガネ）</td><td>ブランド認知の獲得</td></tr>
+    <tr><td>購入型SEO</td><td>Zoff 価格、免税、割引クーポン</td><td>実際の来店・購入の促進</td></tr>
+    <tr><td>商品型SEO</td><td>日本 サングラス、軽量メガネ、調光レンズ</td><td>新たな購入目的の形成</td></tr>
+    <tr><td>地域型SEO</td><td>大阪 メガネ店、東京 メガネ ショッピング</td><td>観光客の店舗来店促進</td></tr>
+  </table>
+  <h3>コンテンツ制作の方向性</h3>
+  <table>
+    <tr><th>コンテンツテーマ</th><th>主な目的</th></tr>
+    <tr><td>日本のメガネブランドのおすすめ・比較</td><td>一般検索需要の獲得</td></tr>
+    <tr><td>日本でメガネを買う理由</td><td>日本でのメガネショッピングへの関心形成</td></tr>
+    <tr><td>JINSとZoffの価格・商品比較</td><td>ブランド比較層の獲得</td></tr>
+    <tr><td>Zoffの人気フレーム・おすすめ商品</td><td>具体的な購入動機の提供</td></tr>
+    <tr><td>日本のZoffでのメガネ購入レビュー</td><td>購入プロセスの理解と信頼性の確保</td></tr>
+    <tr><td>日本でのサングラス・カラーレンズショッピング</td><td>ファッション消費層の拡大</td></tr>
+    <tr><td>大阪のZoff店舗・免税案内</td><td>実際の店舗来店促進</td></tr>
+  </table>
+  <p>初期3か月間は、カテゴリーキーワードと比較型コンテンツで流入を確保しつつ、実体験レビューや商品紹介コンテンツを並行して展開するのが望ましいと考えます。</p>
+  <h3>推奨コンテンツ構成比 <span class="src">（初期キャンペーンの推奨配分）</span></h3>
+  <div class="stack">
+    <div style="width:40%;background:var(--gen)">40%</div>
+    <div style="width:30%;background:var(--zoff)">30%</div>
+    <div style="width:20%;background:var(--jins)">20%</div>
+    <div style="width:10%;background:#8a93a8">10%</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--gen)"></i>日本のメガネ一般・情報型</span><span><i style="background:var(--zoff)"></i>購入レビュー・商品紹介</span><span><i style="background:var(--jins)"></i>ブランド比較型</span><span><i style="background:#8a93a8"></i>店舗・免税・プロモーション</span></div>
+</section>
+
+<section id="js7">
+  <h2><span class="n">7</span>SEO流入および購入転換の予測シミュレーション</h2>
+  <p>現在、日本のメガネ一般キーワードとZoffブランドキーワードを合計すると6,650件です。提供された予想CTRを適用したクリック数は月1,960件ですが、これは全キーワードで上位表示を獲得するという前提のため、初期の成果目標としては積極的すぎる数値です。</p>
+  <p>実際の検索需要の一部をキャンペーンコンテンツで獲得すると仮定してシミュレーションすると、以下のとおりです。</p>
+  <div class="sim">
+    <b>NAVER SEO 予想成果シミュレーション</b><br><span class="src">月間検索数6,650件基準・仮定に基づく予測値</span>
+    <div class="ctl"><label>検索需要に対するコンテンツ流入率 <span id="jvIn">10%</span></label><input type="range" id="jrIn" min="1" max="30" value="10"><div class="ticks"><span>1%</span><span>10%</span><span>20%</span><span>30%</span></div></div>
+    <div class="ctl"><label>コンテンツ流入に対する購入転換率 <span id="jvCv">3%</span></label><input type="range" id="jrCv" min="1" max="10" value="3"><div class="ticks"><span>1%</span><span>5%</span><span>10%</span></div></div>
+    <div class="ctl"><label>平均購入単価（円）</label><input type="number" id="jrAov" value="10000" min="0" step="500"></div>
+    <div class="out">
+      <div><span>月間予想流入</span><b id="joIn">665件</b></div>
+      <div><span>月間予想購入</span><b id="joCv">約20件</b></div>
+      <div><span>月間予想購入売上</span><b id="joRev">199,500円</b></div>
+      <div><span>年間換算購入売上</span><b id="joYr">2,394,000円</b></div>
+    </div>
+  </div>
+  <div class="note">検索順位、流入率、購入率および客単価の実績がない状態でのシミュレーションです。年間売上は同じ成果が12か月間続くと仮定した数値であり、利益ではなく購入売上の総額です。</div>
+  <p>また、SEOの効果はコンテンツを直接クリックした顧客の購入だけに限られません。ブランドを初めて知った後、日本旅行中に店舗を訪れたり、Zoffを改めて検索したりする間接的な効果も期待できます。</p>
+  <p>韓国人専用クーポンや専用QRコードを提供すれば、こうしたオフラインでの購入転換を測定しやすくなります。</p>
+</section>
+
+<section id="js8">
+  <h2><span class="n">8</span>マーケティング実施前にZoff様へご確認いただきたい事項</h2>
+  <table>
+    <tr><th>依頼資料</th><th>確認目的</th><th>重要度</th></tr>
+    <tr><td>韓国人顧客の月別購入実績</td><td>現在の市場規模の把握</td><td><span class="badge b-vh">非常に高い</span></td></tr>
+    <tr><td>韓国人に人気の購入商品TOP10</td><td>実際の購入動機の確認</td><td><span class="badge b-vh">非常に高い</span></td></tr>
+    <tr><td>韓国人の平均購入単価</td><td>予想売上の算定</td><td><span class="badge b-vh">非常に高い</span></td></tr>
+    <tr><td>メガネ・フレーム・サングラスの販売構成比</td><td>主力訴求商品の決定</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>韓国人顧客の主な来店店舗</td><td>地域別の訴求戦略</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>韓国人専用クーポンの提供可否</td><td>競合との差別化および成果測定</td><td><span class="badge b-vh">非常に高い</span></td></tr>
+    <tr><td>日本限定・独占商品の情報</td><td>新たな購入需要の創出</td><td><span class="badge b-high">高い</span></td></tr>
+    <tr><td>帰国後のアフターサービス対応範囲</td><td>購入時の不安要素の解消</td><td><span class="badge b-high">高い</span></td></tr>
+  </table>
+  <p>特に韓国人専用の特典を提供できれば、NAVER SEOコンテンツは単なる情報提供から、実際の店舗来店を促す手段へと発展させることができます。</p>
+</section>
+
+<section id="js9">
+  <h2><span class="n">9</span>総合評価</h2>
+  <table>
+    <tr><th>評価項目</th><th>分析結果</th></tr>
+    <tr><td>日本のメガネ市場の検索需要</td><td>すでに存在する</td></tr>
+    <tr><td>日本でのメガネショッピング文化</td><td>さらなる拡大の可能性あり</td></tr>
+    <tr><td>Zoffの韓国内での検索認知度</td><td>競合と比べて低い</td></tr>
+    <tr><td>JINSの先行者優位</td><td>存在する可能性が高い</td></tr>
+    <tr><td>一般キーワードによる新規顧客獲得</td><td>可能性が高い</td></tr>
+    <tr><td>サングラス市場</td><td>追加キーワードおよび季節需要の調査が必要</td></tr>
+    <tr><td>NAVER SEOマーケティング</td><td>初期テストを実施する価値あり</td></tr>
+    <tr><td>実際の購入転換</td><td>商品の差別化と購入特典の確保が必要</td></tr>
+  </table>
+</section>
+
+<section class="conclusion">
+  <h2><span class="n">✓</span>最終結論</h2>
+  <p>現在のNAVER検索数をもとに判断すると、Zoffの韓国市場向けマーケティングは十分に検討する価値があります。</p>
+  <p>日本のメガネに関する一般キーワードで月6,100件の検索需要が確認され、競合のJINSも相当なブランド検索需要を獲得しています。これは、韓国の消費者の間で「日本のメガネ」という商品カテゴリーがすでに一定程度形成されていることを示しています。</p>
+  <p>ただしZoffは相対的にブランド認知度が低いため、単なるブランドPRよりも、日本のメガネに関心のある消費者にZoffを新たな購入の選択肢として認識してもらう戦略が必要です。</p>
+  <p><b>ポイントは3つのステップです。</b></p>
+  <ol class="steps">
+    <li>日本旅行でメガネを買う理由をつくる。</li>
+    <li>日本のメガネブランドの中からZoffを選ぶ理由をつくる。</li>
+    <li>日本の店舗でZoffを購入する特典を提供する。</li>
+  </ol>
+  <p>この3つが組み合わされれば、NAVER SEOによるブランド認知の拡大と、オフライン店舗への来店促進を同時に推進できると考えられます。</p>
+  <div class="note">ただし現段階では、検索数の長期的な増減傾向、両社の同一条件でのキーワード比較、実際の韓国人購入実績が確保されていないため、大規模なマーケティングよりも、3か月間の初期SEOキャンペーンで需要と購入転換を検証する進め方を推奨します。</div>
+</section>
+
+<footer>参考：韓国経済新聞（2026年9月21日）・JINS公式サイト・Zoff公式オンラインストア 観光客向け案内</footer>
+</div>
+
+</div>
+<script>
+
+(function(){
+  var BASE=6650,rIn=document.getElementById('rIn'),rCv=document.getElementById('rCv'),rAov=document.getElementById('rAov');
+  function f(n){return Math.round(n).toLocaleString('ko-KR');}
+  function calc(){
+    var inR=+rIn.value/100,cvR=+rCv.value/100,aov=+rAov.value||0;
+    var inflow=BASE*inR,buy=inflow*cvR,rev=buy*aov;
+    document.getElementById('vIn').textContent=rIn.value+'%';
+    document.getElementById('vCv').textContent=rCv.value+'%';
+    document.getElementById('oIn').textContent=f(inflow)+'건';
+    document.getElementById('oCv').textContent='약 '+f(buy)+'건';
+    document.getElementById('oRev').textContent=f(rev)+'엔';
+    document.getElementById('oYr').textContent=f(rev*12)+'엔';
+  }
+  [rIn,rCv,rAov].forEach(function(e){e.addEventListener('input',calc);});
+  calc();
+})();
+
+
+(function(){
+  var BASE=6650,rIn=document.getElementById('jrIn'),rCv=document.getElementById('jrCv'),rAov=document.getElementById('jrAov');
+  function f(n){return Math.round(n).toLocaleString('ja-JP');}
+  function calc(){
+    var inR=+rIn.value/100,cvR=+rCv.value/100,aov=+rAov.value||0;
+    var inflow=BASE*inR,buy=inflow*cvR,rev=buy*aov;
+    document.getElementById('jvIn').textContent=rIn.value+'%';
+    document.getElementById('jvCv').textContent=rCv.value+'%';
+    document.getElementById('joIn').textContent=f(inflow)+'件';
+    document.getElementById('joCv').textContent='約'+f(buy)+'件';
+    document.getElementById('joRev').textContent=f(rev)+'円';
+    document.getElementById('joYr').textContent=f(rev*12)+'円';
+  }
+  [rIn,rCv,rAov].forEach(function(e){e.addEventListener('input',calc);});
+  calc();
+})();
+
+function setLang(l){
+  document.getElementById('lang-kr').classList.toggle('on',l==='kr');
+  document.getElementById('lang-jp').classList.toggle('on',l==='jp');
+  document.getElementById('btnKR').classList.toggle('on',l==='kr');
+  document.getElementById('btnJP').classList.toggle('on',l==='jp');
+  document.documentElement.lang=(l==='jp'?'ja':'ko');
+  document.title=(l==='jp'?'Zoff 韓国市場 NAVER SEO分析':'Zoff 한국 시장 NAVER SEO 분석');
+  try{history.replaceState(null,'','#'+l);}catch(e){}
+  window.scrollTo(0,0);
+}
+(function(){var h=(location.hash||'').slice(1);if(h==='jp'||h==='kr')setLang(h);})();
+</script>
+</body>
+</html>
