@@ -61,16 +61,6 @@ ul.clean li{margin:4px 0}
 .prod div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .prod h4{margin:0 0 6px;font-size:14.5px;color:var(--zoff)}
 .prod p{font-size:13.5px;margin:0;color:#3a4256}
-.sim{background:var(--soft);border-radius:12px;padding:20px 22px;margin-top:10px}
-.sim .ctl{margin:14px 0}
-.sim label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
-.sim input[type=range]{width:100%;accent-color:var(--zoff)}
-.sim input[type=number]{width:140px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px}
-.sim .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
-.sim .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
-.sim .out div{background:#fff;border-radius:10px;padding:12px 14px}
-.sim .out span{font-size:12px;color:var(--sub)}
-.sim .out b{display:block;font-size:22px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
 .steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-weight:600}
 .steps li:before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--zoff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -88,13 +78,33 @@ footer{text-align:center;color:var(--sub);font-size:12px}
 .switch{position:fixed;top:16px;right:16px;z-index:10;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(15,23,42,.15)}
 .switch button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
 .switch button.on{background:var(--accent);color:#fff}
-@media print{.switch{display:none}.lang{display:block!important;break-before:page}}
+.switch .pdf{background:var(--zoff);color:#fff;margin-left:4px}
+.switch .pdf:disabled{opacity:.6;cursor:wait}
+body.exporting .lang{display:block!important}
+body.exporting .switch,body.exporting nav.toc{display:none!important}
+body.exporting .wrap{max-width:900px}
+@page{size:A4;margin:12mm 10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff;font-size:13px}
+  .switch,nav.toc{display:none!important}
+  .lang{display:block!important}
+  #lang-jp{break-before:page}
+  header{margin-bottom:18px;padding:34px 0 28px}
+  .wrap{max-width:none;padding:0 6px 0}
+  section{break-inside:auto;padding:20px 22px;margin-bottom:14px}
+  h2,h3{break-after:avoid}
+  table,tr,.kpis,.bars,.funnel,.prod div,.ratio,.callout,.note,.steps li{break-inside:avoid}
+  .conclusion{break-inside:avoid}
+  footer{margin-top:10px}
+}
 </style>
 </head>
 <body>
 <div class="switch" role="tablist" aria-label="Language">
   <button id="btnKR" class="on" onclick="setLang('kr')">한국어</button>
   <button id="btnJP" onclick="setLang('jp')">日本語</button>
+  <button class="pdf" id="btnPDF" onclick="exportPDF()">PDF 저장 (KR+JP)</button>
 </div>
 <div id="lang-kr" class="lang on">
 <header>
@@ -103,7 +113,7 @@ footer{text-align:center;color:var(--sub);font-size:12px}
     <h1>Zoff 한국 시장 검색 수요 및<br>NAVER SEO 마케팅 가능성 분석</h1>
     <p>분석 기준: 2026년 12월 9일 제공 키워드 데이터</p>
     <nav class="toc">
-      <a href="#s1">1. 검색 수요</a><a href="#s2">2. 브랜드 격차</a><a href="#s3">3. 시장 수요</a><a href="#s4">4. 구매 동기</a><a href="#s5">5. 기회</a><a href="#s6">6. SEO 전략</a><a href="#s7">7. 시뮬레이션</a><a href="#s8">8. 확인 사항</a><a href="#s9">9. 종합 평가</a>
+      <a href="#s1">1. 검색 수요</a><a href="#s2">2. 브랜드 격차</a><a href="#s3">3. 시장 수요</a><a href="#s4">4. 구매 동기</a><a href="#s5">5. 기회</a><a href="#s6">6. SEO 전략</a><a href="#s7">7. 확인 사항</a><a href="#s8">8. 종합 평가</a>
     </nav>
   </div>
 </header>
@@ -306,28 +316,7 @@ footer{text-align:center;color:var(--sub);font-size:12px}
 </section>
 
 <section id="s7">
-  <h2><span class="n">7</span>예상 SEO 유입 및 구매 전환 시뮬레이션</h2>
-  <p>현재 일본 안경 일반 키워드와 Zoff 브랜드 키워드를 합산하면 6,650건입니다. 제공된 예상 CTR을 적용한 클릭 수는 월 1,960건이지만, 모든 키워드에서 상위 노출을 확보한다는 가정이므로 초기 성과 목표로 설정하기에는 공격적입니다.</p>
-  <p>실제 검색 수요의 일부를 캠페인 콘텐츠로 확보한다고 가정하여 시뮬레이션하면 다음과 같습니다.</p>
-  <div class="sim">
-    <b>NAVER SEO 예상 성과 시뮬레이션</b><br><span class="src">월간 검색량 6,650건 기준 · 가정에 따른 예상치</span>
-    <div class="ctl"><label>검색 수요 대비 콘텐츠 유입률 <span id="vIn">10%</span></label><input type="range" id="rIn" min="1" max="30" value="10"><div class="ticks"><span>1%</span><span>10%</span><span>20%</span><span>30%</span></div></div>
-    <div class="ctl"><label>콘텐츠 유입 대비 실제 구매 전환율 <span id="vCv">3%</span></label><input type="range" id="rCv" min="1" max="10" value="3"><div class="ticks"><span>1%</span><span>5%</span><span>10%</span></div></div>
-    <div class="ctl"><label>평균 구매 객단가 (엔)</label><input type="number" id="rAov" value="10000" min="0" step="500"></div>
-    <div class="out">
-      <div><span>월 예상 유입</span><b id="oIn">665건</b></div>
-      <div><span>월 예상 구매</span><b id="oCv">약 20건</b></div>
-      <div><span>월 예상 구매 매출</span><b id="oRev">199,500엔</b></div>
-      <div><span>연간 환산 구매 매출</span><b id="oYr">2,394,000엔</b></div>
-    </div>
-  </div>
-  <div class="note">검색 순위, 유입률, 구매율 및 객단가에 대한 실제 실적이 없는 상태의 시뮬레이션입니다. 연간 매출은 동일 성과가 12개월간 유지된다는 가정이며, 수익이 아닌 총 구매 매출입니다.</div>
-  <p>또한 SEO의 효과는 콘텐츠를 직접 클릭한 고객의 구매에만 국한되지 않습니다. 브랜드를 처음 인지한 후 일본 여행 중 매장을 방문하거나, Zoff를 별도로 검색하는 간접적인 효과도 발생할 수 있습니다.</p>
-  <p>한국인 전용 쿠폰이나 전용 QR을 제공하면 이러한 오프라인 구매 전환을 측정하는 데 도움이 됩니다.</p>
-</section>
-
-<section id="s8">
-  <h2><span class="n">8</span>마케팅 진행 전 Zoff 측에 확인할 사항</h2>
+  <h2><span class="n">7</span>마케팅 진행 전 Zoff 측에 확인할 사항</h2>
   <table>
     <tr><th>요청 자료</th><th>확인 목적</th><th>중요도</th></tr>
     <tr><td>한국인 고객 월별 구매 실적</td><td>현재 시장 규모 파악</td><td><span class="badge b-vh">매우 높음</span></td></tr>
@@ -342,8 +331,8 @@ footer{text-align:center;color:var(--sub);font-size:12px}
   <p>특히 한국인 전용 혜택을 제공할 수 있다면 NAVER SEO 콘텐츠가 단순한 정보 전달에서 실제 매장 방문을 유도하는 수단으로 발전할 수 있습니다.</p>
 </section>
 
-<section id="s9">
-  <h2><span class="n">9</span>종합 평가</h2>
+<section id="s8">
+  <h2><span class="n">8</span>종합 평가</h2>
   <table>
     <tr><th>평가 항목</th><th>분석 결과</th></tr>
     <tr><td>일본 안경 시장 검색 수요</td><td>이미 존재함</td></tr>
@@ -383,7 +372,7 @@ footer{text-align:center;color:var(--sub);font-size:12px}
     <h1>Zoff 韓国市場における検索需要および<br>NAVER SEOマーケティングの可能性分析</h1>
     <p>分析基準：2026年12月9日提供のキーワードデータ</p>
     <nav class="toc">
-      <a href="#js1">1. 検索需要</a><a href="#js2">2. ブランド格差</a><a href="#js3">3. 市場需要</a><a href="#js4">4. 購入動機</a><a href="#js5">5. 機会</a><a href="#js6">6. SEO戦略</a><a href="#js7">7. シミュレーション</a><a href="#js8">8. 確認事項</a><a href="#js9">9. 総合評価</a>
+      <a href="#js1">1. 検索需要</a><a href="#js2">2. ブランド格差</a><a href="#js3">3. 市場需要</a><a href="#js4">4. 購入動機</a><a href="#js5">5. 機会</a><a href="#js6">6. SEO戦略</a><a href="#js7">7. 確認事項</a><a href="#js8">8. 総合評価</a>
     </nav>
   </div>
 </header>
@@ -587,28 +576,7 @@ footer{text-align:center;color:var(--sub);font-size:12px}
 </section>
 
 <section id="js7">
-  <h2><span class="n">7</span>SEO流入および購入転換の予測シミュレーション</h2>
-  <p>現在、日本のメガネ一般キーワードとZoffブランドキーワードを合計すると6,650件です。提供された予想CTRを適用したクリック数は月1,960件ですが、これは全キーワードで上位表示を獲得するという前提のため、初期の成果目標としては積極的すぎる数値です。</p>
-  <p>実際の検索需要の一部をキャンペーンコンテンツで獲得すると仮定してシミュレーションすると、以下のとおりです。</p>
-  <div class="sim">
-    <b>NAVER SEO 予想成果シミュレーション</b><br><span class="src">月間検索数6,650件基準・仮定に基づく予測値</span>
-    <div class="ctl"><label>検索需要に対するコンテンツ流入率 <span id="jvIn">10%</span></label><input type="range" id="jrIn" min="1" max="30" value="10"><div class="ticks"><span>1%</span><span>10%</span><span>20%</span><span>30%</span></div></div>
-    <div class="ctl"><label>コンテンツ流入に対する購入転換率 <span id="jvCv">3%</span></label><input type="range" id="jrCv" min="1" max="10" value="3"><div class="ticks"><span>1%</span><span>5%</span><span>10%</span></div></div>
-    <div class="ctl"><label>平均購入単価（円）</label><input type="number" id="jrAov" value="10000" min="0" step="500"></div>
-    <div class="out">
-      <div><span>月間予想流入</span><b id="joIn">665件</b></div>
-      <div><span>月間予想購入</span><b id="joCv">約20件</b></div>
-      <div><span>月間予想購入売上</span><b id="joRev">199,500円</b></div>
-      <div><span>年間換算購入売上</span><b id="joYr">2,394,000円</b></div>
-    </div>
-  </div>
-  <div class="note">検索順位、流入率、購入率および客単価の実績がない状態でのシミュレーションです。年間売上は同じ成果が12か月間続くと仮定した数値であり、利益ではなく購入売上の総額です。</div>
-  <p>また、SEOの効果はコンテンツを直接クリックした顧客の購入だけに限られません。ブランドを初めて知った後、日本旅行中に店舗を訪れたり、Zoffを改めて検索したりする間接的な効果も期待できます。</p>
-  <p>韓国人専用クーポンや専用QRコードを提供すれば、こうしたオフラインでの購入転換を測定しやすくなります。</p>
-</section>
-
-<section id="js8">
-  <h2><span class="n">8</span>マーケティング実施前にZoff様へご確認いただきたい事項</h2>
+  <h2><span class="n">7</span>マーケティング実施前にZoff様へご確認いただきたい事項</h2>
   <table>
     <tr><th>依頼資料</th><th>確認目的</th><th>重要度</th></tr>
     <tr><td>韓国人顧客の月別購入実績</td><td>現在の市場規模の把握</td><td><span class="badge b-vh">非常に高い</span></td></tr>
@@ -623,8 +591,8 @@ footer{text-align:center;color:var(--sub);font-size:12px}
   <p>特に韓国人専用の特典を提供できれば、NAVER SEOコンテンツは単なる情報提供から、実際の店舗来店を促す手段へと発展させることができます。</p>
 </section>
 
-<section id="js9">
-  <h2><span class="n">9</span>総合評価</h2>
+<section id="js8">
+  <h2><span class="n">8</span>総合評価</h2>
   <table>
     <tr><th>評価項目</th><th>分析結果</th></tr>
     <tr><td>日本のメガネ市場の検索需要</td><td>すでに存在する</td></tr>
@@ -659,40 +627,57 @@ footer{text-align:center;color:var(--sub);font-size:12px}
 </div>
 <script>
 
-(function(){
-  var BASE=6650,rIn=document.getElementById('rIn'),rCv=document.getElementById('rCv'),rAov=document.getElementById('rAov');
-  function f(n){return Math.round(n).toLocaleString('ko-KR');}
-  function calc(){
-    var inR=+rIn.value/100,cvR=+rCv.value/100,aov=+rAov.value||0;
-    var inflow=BASE*inR,buy=inflow*cvR,rev=buy*aov;
-    document.getElementById('vIn').textContent=rIn.value+'%';
-    document.getElementById('vCv').textContent=rCv.value+'%';
-    document.getElementById('oIn').textContent=f(inflow)+'건';
-    document.getElementById('oCv').textContent='약 '+f(buy)+'건';
-    document.getElementById('oRev').textContent=f(rev)+'엔';
-    document.getElementById('oYr').textContent=f(rev*12)+'엔';
+var PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function exportPDF(){
+  var btn=document.getElementById('btnPDF'),label=btn.textContent;
+  btn.disabled=true;btn.textContent=document.documentElement.lang==='ja'?'作成中…':'생성 중…';
+  var y0=window.scrollY;
+  try{
+    if(!window.html2canvas)await loadScript(PDF_LIBS[0]);
+    if(!window.jspdf)await loadScript(PDF_LIBS[1]);
+    document.body.classList.add('exporting');
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    var PW=210,PH=297,M=10,W=PW-2*M,y=M,first=true,GAP=4;
+    for(const id of ['lang-kr','lang-jp']){
+      var root=document.getElementById(id);
+      var blocks=[].slice.call(root.querySelectorAll('header, .wrap > section, .wrap > footer'));
+      if(!first){pdf.addPage();y=M;}
+      for(const el of blocks){
+        var c=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+        var hmm=c.height*W/c.width;
+        if(hmm<=PH-2*M){
+          if(y+hmm>PH-M&&y>M){pdf.addPage();y=M;}
+          pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',M,y,W,hmm);
+          y+=hmm+GAP;
+        }else{
+          // block taller than one page: slice it
+          if(y>M){pdf.addPage();y=M;}
+          var pxPerMm=c.width/W,off=0;
+          while(off<c.height){
+            var avail=(PH-M-y)*pxPerMm,sh=Math.min(avail,c.height-off);
+            var part=document.createElement('canvas');part.width=c.width;part.height=sh;
+            var ctx=part.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,part.width,sh);
+            ctx.drawImage(c,0,off,c.width,sh,0,0,c.width,sh);
+            pdf.addImage(part.toDataURL('image/jpeg',0.92),'JPEG',M,y,W,sh/pxPerMm);
+            off+=sh;y+=sh/pxPerMm+GAP;
+            if(off<c.height){pdf.addPage();y=M;}
+          }
+        }
+        first=false;
+      }
+    }
+    pdf.save('Zoff_Korea_SEO_Report_KR_JP.pdf');
+  }catch(e){
+    console.error(e);
+    alert(document.documentElement.lang==='ja'?'PDFを直接作成できませんでした。印刷画面から「PDFに保存」を選択してください。':'PDF를 바로 만들지 못했습니다. 인쇄 창에서 "PDF로 저장"을 선택해 주세요.');
+    document.body.classList.remove('exporting');window.print();
+  }finally{
+    document.body.classList.remove('exporting');window.scrollTo(0,y0);
+    btn.disabled=false;btn.textContent=label;
   }
-  [rIn,rCv,rAov].forEach(function(e){e.addEventListener('input',calc);});
-  calc();
-})();
-
-
-(function(){
-  var BASE=6650,rIn=document.getElementById('jrIn'),rCv=document.getElementById('jrCv'),rAov=document.getElementById('jrAov');
-  function f(n){return Math.round(n).toLocaleString('ja-JP');}
-  function calc(){
-    var inR=+rIn.value/100,cvR=+rCv.value/100,aov=+rAov.value||0;
-    var inflow=BASE*inR,buy=inflow*cvR,rev=buy*aov;
-    document.getElementById('jvIn').textContent=rIn.value+'%';
-    document.getElementById('jvCv').textContent=rCv.value+'%';
-    document.getElementById('joIn').textContent=f(inflow)+'件';
-    document.getElementById('joCv').textContent='約'+f(buy)+'件';
-    document.getElementById('joRev').textContent=f(rev)+'円';
-    document.getElementById('joYr').textContent=f(rev*12)+'円';
-  }
-  [rIn,rCv,rAov].forEach(function(e){e.addEventListener('input',calc);});
-  calc();
-})();
+}
 
 function setLang(l){
   document.getElementById('lang-kr').classList.toggle('on',l==='kr');
@@ -700,6 +685,7 @@ function setLang(l){
   document.getElementById('btnKR').classList.toggle('on',l==='kr');
   document.getElementById('btnJP').classList.toggle('on',l==='jp');
   document.documentElement.lang=(l==='jp'?'ja':'ko');
+  document.getElementById('btnPDF').textContent=(l==='jp'?'PDF保存 (KR+JP)':'PDF 저장 (KR+JP)');
   document.title=(l==='jp'?'Zoff 韓国市場 NAVER SEO分析':'Zoff 한국 시장 NAVER SEO 분석');
   try{history.replaceState(null,'','#'+l);}catch(e){}
   window.scrollTo(0,0);
